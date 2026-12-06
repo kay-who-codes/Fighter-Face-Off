@@ -3,93 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#121214">
+<meta name="theme-color" content="#22231f">
 <title>Face-Off — Build Your Fighter</title>
 <style>
-:root{
-  --bg:#121214; --panel:#1c1c20; --panel2:#232328; --text:#eee; --muted:#9a9aa2;
-  --char:#5a8cff; --attr:#ff6b5a; --accent:#ffb84d;
-}
-*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
-html,body{margin:0; min-height:100%;}
-body{
-  background:var(--bg); color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  display:flex; justify-content:center;
-  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
-}
-.wrap{width:100%; max-width:480px; padding:16px 16px 40px;}
-h1{font-size:1.4rem; text-align:center; margin:4px 0 0;}
-.sub{text-align:center; color:var(--muted); font-size:0.82rem; margin-bottom:6px;}
-.deck-count{text-align:center; color:#55555c; font-size:0.7rem; margin-bottom:14px;}
-.panel{background:var(--panel); border:1px solid #2a2a30; border-radius:14px; padding:14px; margin-bottom:14px;}
-.sec-head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;}
-.sec-title{font-size:0.8rem; font-weight:700; letter-spacing:0.5px; text-transform:uppercase;}
-.sec-title.char{color:var(--char);} .sec-title.attr{color:var(--attr);}
-.sec-hint{font-size:0.72rem; color:var(--muted);}
-.cards{display:flex; flex-direction:column; gap:8px;}
-.card{
-  background:var(--panel2); border:2px solid #333; border-radius:10px; padding:13px 14px;
-  font-size:1rem; line-height:1.3; user-select:none; cursor:pointer; position:relative;
-  transition:transform .08s, border-color .1s;
-}
-.card:active{transform:scale(0.985);}
-.card.char{border-left:4px solid var(--char);}
-.card.attr{border-left:4px solid var(--attr);}
-.card.selected.char{border-color:var(--char); background:#18213a;}
-.card.selected.attr{border-color:var(--attr); background:#3a1e1a;}
-.card .badge{
-  position:absolute; top:-8px; right:10px; background:var(--accent); color:#111;
-  font-size:0.7rem; font-weight:800; border-radius:10px; padding:1px 8px;
-}
-.card.custom input{
-  width:100%; background:transparent; border:none; border-bottom:1px dashed #555;
-  color:var(--text); font-size:1rem; padding:2px 0; outline:none; font-family:inherit;
-}
-.btn{
-  background:#ff5a5f; color:#fff; border:none; border-radius:10px; padding:13px 16px;
-  font-size:1rem; font-weight:600; width:100%; cursor:pointer;
-}
-.btn.secondary{background:var(--panel2); color:var(--text); border:1px solid #333;}
-.btn:disabled{opacity:0.35;}
-.row{display:flex; gap:8px; margin-top:8px;}
-.row .btn{flex:1;}
-.status{text-align:center; color:var(--muted); font-size:0.8rem; margin:2px 0 8px;}
-.note{color:var(--muted); font-size:0.78rem; text-align:center; margin-top:10px;}
+:root{--ink:#20201d;--paper:#f5e8c9;--red:#b82e25;--blue:#234c83;--gold:#f5bf48;--muted:#695e4c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{min-height:100%;background:#22231f}body{margin:0;color:var(--ink);font-family:Arial,sans-serif;background:repeating-linear-gradient(115deg,#ffffff04 0 1px,transparent 1px 5px),#22231f;min-height:100vh}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,.card:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #e69a16;outline-offset:3px}.wrap{max-width:620px;margin:auto;background:var(--paper);min-height:100vh;padding:20px 20px 28px;box-shadow:0 0 70px #0007;background-image:radial-gradient(#6b4a2220 .65px,transparent .65px);background-size:5px 5px}.mast{border:2px solid var(--ink);padding:12px 10px 14px;text-align:center;position:relative;box-shadow:4px 4px 0 var(--ink);background:var(--gold);overflow:hidden}.mast:before,.mast:after{content:'✦';position:absolute;top:39%;font-size:25px;color:var(--red)}.mast:before{left:12px}.mast:after{right:12px}.eyebrow,.deck-count,.sec-hint,.status,.note,.f-with,.ticket{font-family:monospace;letter-spacing:.06em}.eyebrow{font-size:10px;font-weight:bold;text-transform:uppercase;display:flex;justify-content:center;gap:8px}h1{font-family:Impact,'Arial Black',sans-serif;font-size:clamp(48px,12vw,86px);font-weight:1000;letter-spacing:-.065em;line-height:.95;margin:8px 0;color:var(--red);text-shadow:2px 2px var(--ink);transform:rotate(-3deg)}.sub{font-size:13px;font-weight:800;margin:12px 0 0}.deck-count{font-size:10px;text-align:center;margin:13px 0 20px;color:var(--muted)}.panel{margin:0 0 19px}.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;border-bottom:2px solid var(--ink);padding-bottom:6px}.sec-title{font-size:19px;font-weight:1000;letter-spacing:-.045em;text-transform:uppercase}.sec-title.char{color:var(--blue)}.sec-title.attr{color:var(--red)}.sec-hint{font-size:11px;font-weight:bold;text-transform:uppercase}.cards{display:grid;gap:8px}.card{--tone:var(--blue);position:relative;display:flex;align-items:center;gap:10px;min-height:57px;padding:12px 39px 12px 13px;border:2px solid var(--ink);border-left:7px solid var(--tone);border-radius:3px;background:#fff8e8;box-shadow:3px 3px 0 #20201d;cursor:pointer;font-size:16px;font-weight:750;line-height:1.2;transition:transform .15s,box-shadow .15s,background .15s;overflow-wrap:anywhere}.card.attr{--tone:var(--red)}.card:before{content:'♠';color:var(--tone);font-size:18px;flex:none}.card.attr:before{content:'✷'}.card:after{content:'';position:absolute;right:12px;top:50%;transform:translateY(-50%);width:15px;height:15px;border:1.5px solid var(--tone);border-radius:50%}.card.selected{background:var(--tone);color:#fff8e8;transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}.card.selected:before{color:var(--gold)}.card.selected:after{content:'✓';background:var(--gold);color:var(--ink);border-color:var(--gold);text-align:center;font-size:12px;line-height:15px}.card .badge{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;border-radius:50%;background:var(--gold);color:var(--ink);font-size:11px;text-align:center;line-height:17px;z-index:1}.card.custom input{min-width:0;width:100%;background:transparent;color:inherit;border:0;border-bottom:1px dashed currentColor;padding:4px 0}.card.custom input::placeholder{color:inherit;opacity:.7}.status{font-size:11px;font-weight:bold;text-align:center;margin:5px 0 10px}.btn{width:100%;border:2px solid var(--ink);border-radius:3px;background:var(--red);color:#fff8e8;font-size:19px;font-weight:1000;text-transform:uppercase;letter-spacing:-.025em;padding:14px 8px;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}.btn:not(:disabled):active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}.btn:disabled{opacity:.48;cursor:not-allowed}.row{display:flex;gap:10px;margin-top:12px}.row .btn{flex:1}.btn.secondary{background:transparent;color:var(--ink);font-size:12px;letter-spacing:.04em;padding:12px 4px}.note{text-align:center;color:var(--muted);font-size:10px;line-height:1.5;margin:14px 4px 0}.overlay{position:fixed;inset:0;z-index:50;overflow:auto;background:repeating-conic-gradient(from 15deg at 50% 50%,#f5bf48 0 12deg,#e9aa36 12deg 24deg);display:flex;flex-direction:column;align-items:center;justify-content:safe center;padding:70px 20px 30px;gap:16px;text-align:center}.overlay.hidden{display:none}.close{position:absolute;right:16px;top:calc(12px + env(safe-area-inset-top,0px));width:44px;height:44px;border:2px solid var(--ink);background:var(--paper);box-shadow:3px 3px var(--ink);font-size:20px}.ticket{background:var(--ink);color:var(--paper);padding:7px 14px;font-size:12px;font-weight:bold;transform:rotate(-3deg)}#fighterBox{width:100%;max-width:510px}.fighter{background:var(--paper);border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:24px 16px;display:flex;flex-direction:column;gap:12px;animation:arrive .3s ease-out;overflow-wrap:anywhere}.f-char{font-family:Impact,'Arial Black',sans-serif;font-size:clamp(32px,8vw,60px);font-weight:1000;line-height:1;text-transform:uppercase;color:var(--blue);letter-spacing:-.04em}.f-with{font-size:11px;font-weight:bold;display:flex;align-items:center;gap:10px;justify-content:center;text-transform:uppercase}.f-with:before,.f-with:after{content:'';height:1px;background:var(--ink);flex:1}.f-attr{font-size:clamp(19px,5vw,29px);font-weight:900;color:var(--red);line-height:1.15}.edit-btn{border:0;background:transparent;text-decoration:underline;font-weight:bold;padding:10px;color:var(--ink)}.overlay textarea{width:100%;background:var(--paper);border:2px solid var(--ink);padding:16px;font-size:20px;color:var(--ink);resize:vertical}.challenge{font-weight:900;font-size:14px;text-transform:uppercase;letter-spacing:.04em}@keyframes arrive{from{transform:scale(.94) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}@media(min-width:700px){.wrap{margin:24px auto;min-height:0;padding:26px 32px;border:2px solid var(--ink)}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}@media(hover:hover){.card:hover:not(.selected){background:#ffe9b1;transform:translateY(-1px)}}
 
-/* Fullscreen fighter display */
-.overlay{
-  position:fixed; inset:0; background:var(--bg); z-index:50;
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  padding:24px; text-align:center; gap:18px;
-}
-.overlay.hidden{display:none;}
-.fighter{display:flex; flex-direction:column; gap:14px; width:100%; max-width:440px;}
-.f-char{font-size:2.2rem; font-weight:800; color:#b9ceff; line-height:1.15;}
-.f-with{font-size:0.75rem; letter-spacing:2px; color:var(--muted); text-transform:uppercase;}
-.f-attr{font-size:1.35rem; font-weight:700; color:#ffb5aa; line-height:1.25;}
-.close{
-  position:absolute; top:calc(16px + env(safe-area-inset-top,0px)); right:16px;
-  background:var(--panel2); border:1px solid #333; color:var(--text);
-  width:44px; height:44px; border-radius:50%; font-size:1.2rem; cursor:pointer;
-}
-.edit-btn{background:none; border:none; color:var(--muted); font-size:0.75rem; opacity:0.5; text-decoration:underline; padding:8px; cursor:pointer;}
-.overlay textarea{
-  width:100%; max-width:440px; background:var(--panel2); color:var(--text); border:1px solid #333;
-  border-radius:10px; padding:14px; font-size:1.2rem; font-weight:700; text-align:center;
-  font-family:inherit; resize:none;
-}
+[hidden]{display:none!important}.club-controls{border:2px solid var(--ink);padding:12px;margin:0 0 20px;background:#fff8e8;display:grid;gap:10px}.club-controls label{font-weight:800;font-size:13px}.club-controls select{width:100%;padding:9px;background:var(--paper);border:2px solid var(--ink);font:inherit}.chaos{border:2px dashed var(--red);padding:12px;background:#ffe2a2;font-weight:bold;text-align:center;overflow-wrap:anywhere}.chaos small{display:block;font-family:monospace;color:var(--red);margin-bottom:5px}.card.rare{border-color:#92600b;background:repeating-linear-gradient(125deg,#fff3ba 0 12px,#f8d477 12px 24px);color:#38250c;padding-top:25px}.card.rare.selected{background:#684710;color:#fff8e8}.rare-mark{position:absolute;top:3px;left:13px;font: bold 9px monospace;letter-spacing:1px;color:inherit}.privacy{position:fixed;inset:0;z-index:100;background:var(--ink);color:var(--paper);display:grid;place-items:center;padding:24px;overflow:auto}.privacy-inner{width:min(100%,440px);text-align:center;border:3px solid var(--gold);padding:24px;box-shadow:6px 6px var(--red)}.privacy h2{font-size:clamp(32px,9vw,54px);line-height:1;text-transform:uppercase;color:var(--gold);margin:16px 0}.privacy .btn{margin-top:12px;box-shadow:3px 3px var(--gold)}.privacy .secondary{color:var(--paper);border-color:var(--paper)}.match-label{font:bold 12px monospace;text-transform:uppercase;text-align:center;margin:12px 0;color:var(--red)}.showdown-nav{width:min(100%,510px);display:flex;gap:10px}.showdown-nav button{flex:1}.install-help{font-size:12px;line-height:1.4}.club-controls input{accent-color:var(--red)}
+
+.club-controls{color:var(--ink);color-scheme:light;box-shadow:3px 3px 0 var(--ink);gap:14px}.club-controls select,.club-controls select option{color:#20201d;background:#fff8e8;color-scheme:light}.club-controls select{min-height:44px;border-radius:2px}.club-controls select:focus-visible{outline:3px solid var(--red);outline-offset:2px}.format-picker{border:0;padding:0;margin:0;min-width:0}.format-picker legend{font-size:19px;font-weight:1000;text-transform:uppercase;letter-spacing:-.04em;margin-bottom:10px;padding:0;width:100%;border-bottom:2px solid var(--ink);padding-bottom:6px}.format-options{display:grid;grid-template-columns:1fr 1fr;gap:9px}.club-controls .format-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;padding:12px 10px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:3px 3px var(--ink);cursor:pointer}.format-card input{position:absolute;right:8px;top:8px;width:18px;height:18px;margin:0;accent-color:var(--blue)}.format-card:has(input:checked){background:var(--gold);border-color:var(--ink);box-shadow:2px 2px var(--ink)}.format-card:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:3px}.format-art{font-size:25px;line-height:1;color:var(--red);font-weight:900}.format-name{font-size:15px;font-weight:900;line-height:1.1}.format-desc{font-size:12px;font-weight:500;line-height:1.3;color:#393127}#passSetup,#soloChaosControls{display:grid;gap:9px}#passSetup[hidden],#soloChaosControls[hidden]{display:none!important}@media(max-width:340px){.format-options{grid-template-columns:1fr}}
+
+.club-controls .fighter-picker{border:0;padding:0;margin:14px 0 12px;min-width:0;color:var(--ink)}.fighter-picker legend{font-weight:900;text-transform:uppercase;font-size:13px;letter-spacing:.06em;margin-bottom:9px;color:var(--ink)}.fighter-tickets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.club-controls .fighter-ticket{display:block;position:relative;margin:0;cursor:pointer;min-width:0}.fighter-ticket input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.ticket-face{display:flex;flex-direction:column;align-items:center;gap:3px;background:#fff5de;color:#20201d;border:2px solid #20201d;border-radius:3px;padding:8px 2px 5px;box-shadow:2px 2px 0 #20201d;pointer-events:none}.ticket-admit{font: bold 9px monospace;letter-spacing:.06em;color:#9e3026}.ticket-face strong{font:900 clamp(26px,7vw,40px)/1 Impact,Arial Black,sans-serif;color:#20201d}.ticket-stub{border-top:1px dashed #695e4c;width:100%;text-align:center;padding-top:4px;font-size:15px;line-height:1}.ticket-stub:after{content:'○'}.fighter-ticket input:checked+.ticket-face{background:#f5bf48;transform:translateY(-2px);box-shadow:2px 4px 0 #20201d}.fighter-ticket input:checked+.ticket-face .ticket-stub:after{content:'✓';font-weight:bold}.fighter-ticket input:focus-visible+.ticket-face{outline:3px solid #234c83;outline-offset:3px}#fighterCaption{color:#514331;text-align:center;font-size:12px;font-style:italic;margin:12px 0 4px;min-height:2em}
 </style>
-</head>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
 <body>
 <div class="wrap">
-  <h1>🥊 FACE-OFF</h1>
-  <div class="sub">Build your fighter. Argue why you'd win.</div>
+  <header class="mast"><div class="eyebrow">The completely unreasonable fight club</div><h1>FACE-OFF</h1><div class="sub">Build a fighter. Make your case. Cause chaos.</div></header>
   <div class="deck-count" id="deckCount"></div>
 
-  <div class="panel">
+  <section class="club-controls" id="setup"><fieldset class="format-picker" id="mode" tabindex="-1"><legend>Fight format</legend><div class="format-options"><label class="format-card"><input type="radio" name="fight-format" value="solo" checked><span class="format-art" aria-hidden="true">▯ ▯</span><span class="format-name">One device per player</span><span class="format-desc">Your own phone. Your own fighter.</span></label><label class="format-card"><input type="radio" name="fight-format" value="pass"><span class="format-art" aria-hidden="true">↔</span><span class="format-name">Pass the device</span><span class="format-desc">One phone. Secret hands. Big reveal.</span></label></div></fieldset><div id="passSetup" hidden><fieldset class="fighter-picker"><legend>Number of fighters</legend><div class="fighter-tickets"><label class="fighter-ticket"><input type="radio" name="fighter-count" value="2" aria-label="2 fighters" checked><span class="ticket-face"><span class="ticket-admit">ADMIT</span><strong>2</strong><span class="ticket-stub" aria-hidden="true"></span></span></label><label class="fighter-ticket"><input type="radio" name="fighter-count" value="3" aria-label="3 fighters" ><span class="ticket-face"><span class="ticket-admit">ADMIT</span><strong>3</strong><span class="ticket-stub" aria-hidden="true"></span></span></label><label class="fighter-ticket"><input type="radio" name="fighter-count" value="4" aria-label="4 fighters" ><span class="ticket-face"><span class="ticket-admit">ADMIT</span><strong>4</strong><span class="ticket-stub" aria-hidden="true"></span></span></label><label class="fighter-ticket"><input type="radio" name="fighter-count" value="5" aria-label="5 fighters" ><span class="ticket-face"><span class="ticket-admit">ADMIT</span><strong>5</strong><span class="ticket-stub" aria-hidden="true"></span></span></label><label class="fighter-ticket"><input type="radio" name="fighter-count" value="6" aria-label="6 fighters" ><span class="ticket-face"><span class="ticket-admit">ADMIT</span><strong>6</strong><span class="ticket-stub" aria-hidden="true"></span></span></label></div><p id="fighterCaption" aria-live="polite">A classic head-to-head.</p></fieldset><button class="btn secondary" id="begin" onclick="beginMatch()">Start private match</button></div><label><input type="checkbox" id="chaosToggle"> Optional chaos rules</label><div id="soloChaosControls" hidden><button class="btn secondary" onclick="drawChaos()">Draw chaos rule</button><label for="chaosCode">Shared rule number (optional)</label><select id="chaosCode" onchange="setChaos(Number(this.value))"></select></div><button class="btn secondary" id="install" onclick="installApp()">＋ Install fight club</button><div class="install-help" id="installHelp" hidden></div></section><div id="matchLabel" class="match-label" hidden></div><div id="chaosBox" class="chaos" hidden></div><div id="playArea"><div class="panel">
     <div class="sec-head">
-      <span class="sec-title char">Characters</span>
+      <span class="sec-title char">01 / The contender</span>
       <span class="sec-hint">pick 1</span>
     </div>
     <div class="cards" id="charHand"></div>
@@ -97,28 +31,28 @@ h1{font-size:1.4rem; text-align:center; margin:4px 0 0;}
 
   <div class="panel">
     <div class="sec-head">
-      <span class="sec-title attr">Attributes</span>
+      <span class="sec-title attr">02 / The plot twists</span>
       <span class="sec-hint">pick 2</span>
     </div>
     <div class="cards" id="attrHand"></div>
   </div>
 
-  <div class="status" id="status"></div>
-  <button class="btn" id="showBtn" onclick="showFighter()">Reveal My Fighter</button>
+  <div class="status" aria-live="polite" id="status"></div>
+  <button class="btn" id="showBtn" onclick="showFighter()">Reveal my fighter ↗</button>
   <div class="row">
-    <button class="btn secondary" id="swapBtn" onclick="swapSelected()">Swap Selected</button>
-    <button class="btn secondary" onclick="newHand()">New Hand</button>
+    <button class="btn secondary" id="swapBtn" onclick="swapSelected()">↻ Swap selected</button>
+    <button class="btn secondary" onclick="newHand()">＋ New hand</button>
   </div>
-  <div class="note" id="swapNote"></div>
+  <div class="note" id="swapNote"></div></div><button class="btn secondary" id="exitMatch" hidden onclick="endMatch()">Abandon match</button>
 </div>
 
-<div class="overlay hidden" id="overlay">
-  <button class="close" onclick="closeFighter()">✕</button>
-  <div id="fighterBox"></div>
-  <button class="edit-btn" id="editBtn" onclick="startEdit()">edit</button>
+<div class="overlay hidden" role="dialog" aria-modal="true" aria-label="Fighter reveal" id="overlay">
+  <button class="close" aria-label="Close fighter reveal" onclick="closeFighter()">✕</button>
+  <div class="ticket">★ TONIGHT’S MAIN EVENT ★</div><div id="fighterBox"></div><div class="challenge">Now defend the indefensible.</div>
+  <div id="revealChaos" class="chaos" hidden></div><button class="edit-btn" id="editBtn" onclick="startEdit()">Edit fighter</button><div class="showdown-nav" id="showdownNav" hidden><button class="btn secondary" onclick="nextReveal(-1)">Previous</button><button class="btn" onclick="nextReveal(1)" id="nextFighter">Next fighter</button></div>
 </div>
 
-<script>
+<div class="privacy" id="privacy" role="dialog" aria-modal="true" hidden><div class="privacy-inner"><div class="eyebrow">Face-Off • confidential</div><h2 id="privacyTitle"></h2><p id="privacyText"></p><button class="btn" id="privacyGo"></button><button class="btn secondary" onclick="endMatch()">Abandon match</button></div></div><script>
 const CHARACTERS = [
   "A sumo wrestler","A retired pirate","A medieval knight","Your gym teacher","A ninja turtle's cousin",
   "A grumpy wizard","A professional chess champion","A pack of wolves","A vampire accountant","A sentient robot vacuum",
@@ -174,8 +108,8 @@ let selChar=[], selAttr=[]; // indices
 let swapUsed=false;
 let words=null; // {char, attrs[]} or custom text
 
-function drawChar(){ if(!charDeck.length) charDeck=buildDeck(CHARACTERS,'char'); return charDeck.pop(); }
-function drawAttr(){ if(!attrDeck.length) attrDeck=buildDeck(ATTRIBUTES,'attr'); return attrDeck.pop(); }
+function drawChar(){ if(!charDeck.length) charDeck=buildDeck(CHARACTERS,'char'); return rareDraw(charDeck.pop()); }
+function drawAttr(){ if(!attrDeck.length) attrDeck=buildDeck(ATTRIBUTES,'attr'); return rareDraw(attrDeck.pop()); }
 
 function newHand(){
   charHand=[]; attrHand=[];
@@ -199,19 +133,23 @@ function renderGroup(elId, hand, sel, max, type){
     const el=document.createElement('div');
     const pos=sel.indexOf(idx);
     el.className='card '+type+(card.custom?' custom':'')+(pos>-1?' selected':'');
+    if(card.rare){el.classList.add("rare");}
     if(card.custom){
       const inp=document.createElement('input');
-      inp.type='text'; inp.placeholder='Write your own...'; inp.value=card.text;
+      inp.type='text'; inp.setAttribute('aria-label','Write your own '+type+' card'); inp.placeholder='Write your own...'; inp.value=card.text;
       inp.oninput=()=>{card.text=inp.value; updateButtons();};
       inp.onclick=e=>e.stopPropagation();
       el.appendChild(inp);
     } else {
       el.textContent=card.text;
     }
+    if(card.rare){const mark=document.createElement("span");mark.className="rare-mark";mark.textContent="✦ SECRET EDITION • FOIL";el.appendChild(mark);}
     if(pos>-1 && max>1){
       const b=document.createElement('span'); b.className='badge'; b.textContent=pos+1; el.appendChild(b);
     }
+    el.tabIndex=0; el.setAttribute('role','button'); el.setAttribute('aria-pressed',String(pos>-1)); el.setAttribute('aria-label',card.custom?'Custom card: select or deselect':card.text);
     el.onclick=()=>{ toggle(sel, idx, max); render(); };
+    el.onkeydown=e=>{if(e.target===el && (e.key==='Enter'||e.key===' ')){e.preventDefault();toggle(sel,idx,max);render();document.getElementById(elId).children[idx].focus();}};
     box.appendChild(el);
   });
 }
@@ -248,11 +186,14 @@ function swapSelected(){
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 
 function showFighter(){
+  if(document.getElementById("showBtn").disabled)return;
   const c=charHand[selChar[0]].text.trim();
   const a=selAttr.map(i=>attrHand[i].text.trim());
   words={char:c, attrs:a, custom:null};
+  if(match){lockFighter();return;}
+  showChaos("revealChaos");
   renderFighter();
-  document.getElementById('overlay').classList.remove('hidden');
+  document.getElementById('overlay').classList.remove('hidden'); document.querySelector('.close').focus(); document.querySelector('.wrap').inert=true;
 }
 function renderFighter(){
   const box=document.getElementById('fighterBox');
@@ -275,17 +216,18 @@ function startEdit(){
   box.innerHTML=`<textarea id="editArea" rows="6">${esc(cur)}</textarea>`;
   const area=document.getElementById('editArea'); area.focus();
   const btn=document.getElementById('editBtn');
-  btn.textContent='save';
+  btn.textContent='Save fighter';
   btn.onclick=()=>{
     words.custom=area.value.trim()||cur;
     renderFighter();
-    btn.textContent='edit'; btn.onclick=startEdit;
+    btn.textContent='Edit fighter'; btn.onclick=startEdit;
   };
 }
 function closeFighter(){
-  document.getElementById('overlay').classList.add('hidden');
+  if(match && match.stage==="reveal"){endMatch();return;}
+  document.getElementById('overlay').classList.add('hidden'); document.querySelector('.wrap').inert=false; document.getElementById('showBtn').focus();
   const btn=document.getElementById('editBtn');
-  btn.textContent='edit'; btn.onclick=startEdit;
+  btn.textContent='Edit fighter'; btn.onclick=startEdit;
 }
 
 function renderDeckCount(){
@@ -294,10 +236,35 @@ function renderDeckCount(){
     `${total} cards · ${CHARACTERS.length} characters · ${ATTRIBUTES.length} attributes · ${CUSTOM_PER_TYPE*2} blank`;
 }
 
+
+const $=id=>document.getElementById(id);
+const CHAOS=["Neither fighter can touch the floor.","The audience is entirely composed of angry pensioners.","Both fighters believe they are attending a job interview.","The winner must also prepare a three-course meal.","Every 30 seconds, gravity reverses.","The fight must remain a secret from a nearby security guard.","Everything is covered in slippery custard.","Both fighters must hold a conversation about the weather.","The arena is slowly filling with balloons.","Every attack must be announced in rhyme.","Both fighters are wearing enormous oven gloves.","A referee interrupts whenever anyone says the letter E.","The audience votes on the most dramatic entrance.","Every loud noise summons a confused duck.","Both fighters must protect a fragile birthday cake.","The entire fight takes place in slow motion.","Every ten seconds the lights go out.","Both fighters are tethered to shopping trolleys.","A very strict librarian demands silence.","The winner must finish with a convincing magic trick."];
+let match=null, chaos=-1, installPrompt=null;
+function rareDraw(card){card.rare=!card.custom&&Math.random()<0.025;return card;}
+function showChaos(id){const e=$(id);e.hidden=chaos<0;if(chaos>=0){e.replaceChildren();const label=document.createElement('small');label.textContent='CHAOS RULE #'+(chaos+1);e.append(label,document.createTextNode(CHAOS[chaos]));}else e.replaceChildren();}
+function setChaos(n){chaos=n; $('chaosCode').value=String(n);showChaos('chaosBox');}
+function drawChaos(){let n=Math.floor(Math.random()*CHAOS.length);if(n===chaos)n=(n+1)%CHAOS.length;setChaos(n);}
+function configure(){const pass=document.querySelector('input[name="fight-format"]:checked').value==='pass';$('passSetup').hidden=!pass;$('playArea').hidden=pass;$('soloChaosControls').hidden=pass||!$('chaosToggle').checked; if(!$('chaosToggle').checked||pass)setChaos(-1);else if(chaos<0)drawChaos();}
+function beginMatch(){match={count:Number(document.querySelector('input[name="fighter-count"]:checked').value),fighters:[],stage:'pass',chaos:$('chaosToggle').checked};setChaos(-1);$('setup').hidden=true;$('exitMatch').hidden=false;handover();}
+function curtain(title,text,button,action){$('playArea').hidden=true;document.querySelector('.wrap').inert=true;$('privacyTitle').textContent=title;$('privacyText').textContent=text;$('privacyGo').textContent=button;$('privacyGo').onclick=action;$('privacy').hidden=false;$('privacyGo').focus();window.scrollTo(0,0);}
+function uncurtain(){$('privacy').hidden=true;document.querySelector('.wrap').inert=false;}
+function handover(){match.stage='pass';charHand=[];attrHand=[];selChar=[];selAttr=[];words=null;$('charHand').replaceChildren();$('attrHand').replaceChildren();$('fighterBox').replaceChildren();const n=match.fighters.length+1;curtain('Player '+n,'Pass the device. No peeking at the previous fighter.','I am player '+n,()=>{uncurtain();match.stage='build';$('playArea').hidden=false;$('matchLabel').hidden=false;$('matchLabel').textContent='Private hand • Player '+n+' of '+match.count;$('showBtn').textContent='Lock in my fighter';newHand();});}
+function lockFighter(){if(match.stage!=='build')return;match.fighters.push({...words,attrs:[...words.attrs]});if(match.fighters.length<match.count){handover();return;}charHand=[];attrHand=[];selChar=[];selAttr=[];words=null;$('charHand').replaceChildren();$('attrHand').replaceChildren();match.stage='ready';curtain('The main event','All fighters are locked in. Gather everyone around.','Reveal the fighters',()=>{uncurtain();match.stage='reveal';match.index=0;if(match.chaos)drawChaos();$('chaosBox').hidden=true;$('overlay').classList.remove('hidden');$('showdownNav').hidden=false;$('editBtn').hidden=true;document.querySelector('.wrap').inert=true;displayMatch();});}
+function displayMatch(){words=match.fighters[match.index];renderFighter();showChaos('revealChaos');document.querySelector('.ticket').textContent='★ FIGHTER '+(match.index+1)+' / '+match.count+' ★';$('showdownNav').firstElementChild.disabled=match.index===0;$('nextFighter').textContent=match.index===match.count-1?'Finish match':'Next fighter';$('nextFighter').focus();}
+function nextReveal(delta){if(!match||match.stage!=='reveal')return;if(match.index+delta>=match.count){endMatch(true);return;}match.index=Math.max(0,match.index+delta);displayMatch();}
+function endMatch(completed=false){if(!completed&&!confirm('End this match and discard its fighters?'))return;match=null;words=null;uncurtain();$('overlay').classList.add('hidden');$('fighterBox').replaceChildren();$('revealChaos').replaceChildren();$('revealChaos').hidden=true;$('privacyGo').onclick=null;$('showdownNav').hidden=true;$('editBtn').hidden=false;$('setup').hidden=false;$('exitMatch').hidden=true;$('matchLabel').hidden=true;$('showBtn').textContent='Reveal my fighter ↗';document.querySelector('.ticket').textContent='★ TONIGHT’S MAIN EVENT ★';setChaos(-1);configure();newHand();$('mode').focus();}
+async function installApp(){if(installPrompt){await installPrompt.prompt();installPrompt=null;return;}$('installHelp').hidden=false;$('installHelp').textContent=location.protocol==='file:'?'For installation, host the complete app folder on HTTPS or localhost. The standalone file can still be played in your browser.':'On iPhone/iPad: Safari → Share → Add to Home Screen. On Android or desktop: use your browser menu → Install app / Add to Home Screen, if available.';}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});window.addEventListener('appinstalled',()=>{$('install').hidden=true;});
+if(matchMedia('(display-mode: standalone)').matches)$('install').hidden=true;
+if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+CHAOS.forEach((rule,i)=>{const o=document.createElement('option');o.value=i;o.textContent='#'+(i+1)+' — '+rule;$('chaosCode').append(o);});$('mode').addEventListener('change',configure);$('chaosToggle').onchange=configure;
+
 charDeck=buildDeck(CHARACTERS,'char');
 attrDeck=buildDeck(ATTRIBUTES,'attr');
 renderDeckCount();
 newHand();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('overlay').classList.contains('hidden'))closeFighter();});
+document.querySelectorAll('input[name="fighter-count"]').forEach(r=>r.addEventListener("change",()=>{if(r.checked)document.getElementById("fighterCaption").textContent=["A classic head-to-head.", "Three enter. One leaves victorious.", "A proper scrap.", "Things are getting crowded.", "Absolute carnage."][Number(r.value)-2];}));
 </script>
 </body>
 </html>
